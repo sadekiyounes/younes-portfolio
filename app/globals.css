@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030303;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins), sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: #030303;
+}
+
+body {
+  color: var(--foreground);
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+  background:
+    radial-gradient(circle at 82% 10%, rgba(255, 210, 20, 0.08), transparent 20%),
+    radial-gradient(circle at 10% 86%, rgba(255, 210, 20, 0.06), transparent 22%),
+    radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.014), transparent 34%),
+    linear-gradient(135deg, #010101 0%, #040404 38%, #020202 68%, #000000 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* global stars layer */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.58;
+  background-image:
+    radial-gradient(circle at 4% 12%, rgba(255,255,255,0.95) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 8% 74%, rgba(255,255,255,0.78) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 12% 48%, rgba(255,255,255,0.72) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,0.9) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 22% 82%, rgba(255,255,255,0.68) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 28% 34%, rgba(255,255,255,0.84) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 34% 66%, rgba(255,255,255,0.66) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 40% 18%, rgba(255,255,255,0.92) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 46% 54%, rgba(255,255,255,0.7) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 52% 84%, rgba(255,255,255,0.8) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 58% 26%, rgba(255,255,255,0.88) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 64% 62%, rgba(255,255,255,0.74) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 70% 16%, rgba(255,255,255,0.95) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 76% 48%, rgba(255,255,255,0.72) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 82% 80%, rgba(255,255,255,0.76) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 88% 28%, rgba(255,255,255,0.9) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 94% 62%, rgba(255,255,255,0.68) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 6% 40%, rgba(255,255,255,0.42) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 14% 90%, rgba(255,255,255,0.4) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 21% 10%, rgba(255,255,255,0.46) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 31% 52%, rgba(255,255,255,0.38) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 38% 90%, rgba(255,255,255,0.44) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 44% 8%, rgba(255,255,255,0.36) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 55% 70%, rgba(255,255,255,0.45) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 63% 8%, rgba(255,255,255,0.41) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 72% 70%, rgba(255,255,255,0.39) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 81% 6%, rgba(255,255,255,0.43) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 90% 86%, rgba(255,255,255,0.4) 0 0.8px, transparent 1.5px);
+  background-repeat: no-repeat;
+}
+
+/* extra depth layer */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(255, 210, 20, 0.035), transparent 18%),
+    radial-gradient(circle at 12% 90%, rgba(255, 210, 20, 0.03), transparent 20%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.01), transparent 42%);
+}
+
+/* all page content above the background */
+main,
+header,
+section,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* prevent each section from making its own background block */
+main,
+main > div,
+main > section,
+main > div > section,
+section,
+header,
+footer {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* optional selection styling */
+::selection {
+  background: rgba(255, 210, 20, 0.22);
+  color: #fff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+#cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 260px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0);
+  background: radial-gradient(
+    circle,
+    rgba(255, 210, 20, 0.18) 0%,
+    rgba(255, 210, 20, 0.1) 22%,
+    rgba(255, 210, 20, 0.045) 48%,
+    rgba(255, 210, 20, 0.014) 68%,
+    rgba(255, 210, 20, 0) 78%
+  );
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+#cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0);
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 180, 0.95) 0%,
+    rgba(255, 220, 60, 0.95) 38%,
+    rgba(255, 200, 0, 0.55) 70%,
+    rgba(255, 200, 0, 0) 100%
+  );
+  box-shadow:
+    0 0 18px rgba(255, 210, 20, 0.75),
+    0 0 34px rgba(255, 210, 20, 0.38);
+  will-change: transform, opacity;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  #cursor-glow,
+  #cursor-dot {
+    display: none !important;
+  }
+}
+
+#cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 280px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0);
+  background: radial-gradient(
+    circle,
+    rgba(255, 210, 20, 0.22) 0%,
+    rgba(255, 210, 20, 0.12) 24%,
+    rgba(255, 210, 20, 0.06) 48%,
+    rgba(255, 210, 20, 0.02) 66%,
+    rgba(255, 210, 20, 0) 78%
+  );
+  filter: blur(22px);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+#cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0);
+  background: radial-gradient(
+    circle,
+    rgba(255, 245, 200, 1) 0%,
+    rgba(255, 225, 100, 0.98) 35%,
+    rgba(255, 205, 0, 0.72) 68%,
+    rgba(255, 205, 0, 0) 100%
+  );
+  box-shadow:
+    0 0 18px rgba(255, 210, 20, 0.8),
+    0 0 36px rgba(255, 210, 20, 0.42);
+  will-change: transform, opacity;
+}
+section[id] {
+  scroll-margin-top: 120px;
+}
+header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+header {
+  z-index: 9999 !important;
+}
+
+main,
+section,
+footer {
+  z-index: 0 !important;
+}
+
+section[id] {
+  scroll-margin-top: 120px;
+}
+
+#home {
+  min-height: 100svh;
+}
