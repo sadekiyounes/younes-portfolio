@@ -290,67 +290,42 @@ function OrbitIcon({
   );
 }
 
+{/* تم تعديل هذا القسم ليظهر فقط في الكمبيوتر ويختفي من الهاتف */}
 function RingOrbit({
   items,
-  radiusMobile,
   radiusDesktop,
   duration,
   reverse = false,
   size = "lg",
 }: {
   items: RingItem[];
-  radiusMobile: number;
   radiusDesktop: number;
   duration: number;
   reverse?: boolean;
   size?: "sm" | "lg";
 }) {
   return (
-    <>
-      <motion.div
-        className="absolute inset-0 md:hidden"
-        animate={{ rotate: reverse ? -360 : 360 }}
-        transition={{
-          duration,
-          ease: "linear",
-          repeat: Infinity,
-        }}
-      >
-        {items.map((item, index) => (
-          <OrbitIcon
-            key={`${item.name}-mobile`}
-            item={item}
-            radius={radiusMobile}
-            size={size}
-            duration={duration}
-            reverse={reverse}
-            delay={0.08 + index * 0.06}
-          />
-        ))}
-      </motion.div>
-
-      <motion.div
-        className="absolute inset-0 hidden md:block"
-        animate={{ rotate: reverse ? -360 : 360 }}
-        transition={{
-          duration,
-          ease: "linear",
-          repeat: Infinity,
-        }}
-      >
-        {items.map((item, index) => (
-          <OrbitIcon
-            key={`${item.name}-desktop`}
-            item={item}
-            radius={radiusDesktop}
-            size={size}
-            duration={duration}
-            reverse={reverse}
-            delay={0.08 + index * 0.06}
-          />
-        ))}
-      </motion.div>
-    </>
+    <motion.div
+      className="absolute inset-0 hidden md:block"
+      animate={{ rotate: reverse ? -360 : 360 }}
+      transition={{
+        duration,
+        ease: "linear",
+        repeat: Infinity,
+      }}
+    >
+      {items.map((item, index) => (
+        <OrbitIcon
+          key={`${item.name}-desktop`}
+          item={item}
+          radius={radiusDesktop}
+          size={size}
+          duration={duration}
+          reverse={reverse}
+          delay={0.08 + index * 0.06}
+        />
+      ))}
+    </motion.div>
   );
 }
 
@@ -409,38 +384,40 @@ export default function Experience() {
             </div>
           </motion.div>
 
-          <div className="relative mx-auto flex min-h-[420px] w-full max-w-[620px] items-center justify-center sm:min-h-[500px] lg:min-h-[620px]">
-            <div className="pointer-events-none absolute inset-0">
+          {/* تم تعديل هذا القسم ليصبح عمودي في الهاتف لترتيب العناصر بدون تداخل */}
+          <div className="relative mx-auto flex min-h-[420px] w-full max-w-[620px] flex-col items-center justify-center sm:min-h-[500px] lg:min-h-[620px]">
+            
+            {/* دوائر الخلفية (شغالة في الكمبيوتر فقط) */}
+            <div className="pointer-events-none absolute inset-0 hidden md:block">
               <div className="absolute left-1/2 top-1/2 h-[290px] w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-yellow-300/7 sm:h-[350px] sm:w-[350px] lg:h-[470px] lg:w-[470px]" />
               <div className="absolute left-1/2 top-1/2 h-[190px] w-[190px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-yellow-300/8 sm:h-[230px] sm:w-[230px] lg:h-[300px] lg:w-[300px]" />
               <div className="absolute left-1/2 top-1/2 h-[110px] w-[110px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-300/10 blur-[65px] sm:h-[130px] sm:w-[130px] lg:h-[170px] lg:w-[170px]" />
               <div className="absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-400/[0.03] blur-[120px] sm:h-[420px] sm:w-[420px] lg:h-[520px] lg:w-[520px]" />
             </div>
 
+            {/* المدارات للكمبيوتر فقط */}
             <RingOrbit
               items={outerRing}
-              radiusMobile={145}
               radiusDesktop={235}
               duration={OUTER_DURATION}
               reverse={false}
               size="lg"
             />
-
             <RingOrbit
               items={innerRing}
-              radiusMobile={90}
               radiusDesktop={150}
               duration={INNER_DURATION}
               reverse={true}
               size="sm"
             />
 
+            {/* الدائرة الرئيسية YS Core */}
             <motion.div
               initial={{ opacity: 0, scale: 0.75, y: 10 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-20"
+              className="relative z-20 mb-10 md:mb-0"
             >
               <div className="relative flex h-[102px] w-[102px] items-center justify-center rounded-full border border-yellow-300/22 bg-white/[0.07] backdrop-blur-2xl shadow-[0_24px_80px_rgba(255,204,0,0.14),0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.12)] sm:h-[118px] sm:w-[118px] lg:h-[150px] lg:w-[150px]">
                 <div className="absolute inset-[1px] rounded-full bg-[linear-gradient(180deg,rgba(255,217,79,0.18),rgba(255,255,255,0.03))]" />
@@ -457,6 +434,27 @@ export default function Experience() {
                 </div>
               </div>
             </motion.div>
+
+            {/* شبكة الأيقونات للهاتف فقط (خفيفة جداً ومنظمة وبدون تداخل) */}
+            <div className="relative z-20 flex w-full max-w-[320px] flex-wrap justify-center gap-3 md:hidden">
+              {[...innerRing, ...outerRing].map((item, index) => (
+                <motion.div
+                  key={`mobile-grid-${item.name}`}
+                  initial={{ opacity: 0, scale: 0.6, y: 15 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: index * 0.04 + 0.1,
+                    type: "spring",
+                    stiffness: 110,
+                  }}
+                >
+                  <SkillBadge type={item.type} size="sm" />
+                </motion.div>
+              ))}
+            </div>
+
           </div>
         </div>
       </div>
