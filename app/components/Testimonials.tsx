@@ -97,16 +97,19 @@ const testimonials: Testimonial[] = [
 
 const AUTO_DELAY = 3200;
 const CARD_WIDTH = 320;
-const CARD_GAP = 20;
-const VISIBLE_CARDS = 5;
 
 export default function Testimonials(): React.JSX.Element {
   const [activeIndex, setActiveIndex] = useState(2);
 
+  // تشغيل المؤقت (Carousel) في شاشات الكمبيوتر فقط لتخفيف الضغط على الهاتف
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % testimonials.length);
-    }, AUTO_DELAY);
+    let interval: ReturnType<typeof setInterval>;
+    
+    if (typeof window !== "undefined" && window.innerWidth >= 768) {
+      interval = setInterval(() => {
+        setActiveIndex((prev) => (prev + 1) % testimonials.length);
+      }, AUTO_DELAY);
+    }
 
     return () => clearInterval(interval);
   }, []);
@@ -129,25 +132,66 @@ export default function Testimonials(): React.JSX.Element {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden bg-transparent px-6 py-20 md:py-24"
+      className="relative overflow-hidden bg-transparent px-0 md:px-6 py-16 md:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 text-center">
-          <p className="mb-3 inline-flex rounded-full border border-yellow-300/20 bg-yellow-300/[0.05] px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-yellow-300">
+        <div className="mb-10 text-center px-6 md:px-0">
+          <p className="mb-3 inline-flex rounded-full border border-yellow-300/20 bg-yellow-300/[0.05] px-4 py-2 text-[10px] md:text-xs font-semibold uppercase tracking-[0.24em] text-yellow-300">
             What Clients Say
           </p>
 
-          <h2 className="mx-auto max-w-4xl text-4xl font-bold leading-tight text-white md:text-5xl xl:text-6xl">
+          <h2 className="mx-auto max-w-4xl text-3xl font-bold leading-tight text-white md:text-5xl xl:text-6xl">
             Trusted feedback from selected collaborations.
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/65 md:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/65 md:mt-5 md:text-base">
             A few short notes from clients and collaborations across branding,
             websites, and digital execution.
           </p>
         </div>
 
-        <div className="relative mx-auto flex min-h-[340px] max-w-[1680px] items-center justify-center overflow-hidden py-6">
+        {/* 
+          =========================================
+          النسخة الخفيفة للهاتف (تمرير يدوي سلس بدون ضغط)
+          =========================================
+        */}
+        <div className="flex w-full snap-x snap-mandatory overflow-x-auto px-6 pb-8 pt-4 md:hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] gap-4">
+          {testimonials.map((item) => (
+            <div
+              key={`mobile-test-${item.id}`}
+              className="relative w-[85vw] max-w-[320px] shrink-0 snap-center rounded-[24px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,214,10,0.02))] p-6 shadow-lg"
+            >
+              <div className="mb-4 flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="text-base font-semibold text-white">
+                    {item.name}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-white/55">{item.role}</p>
+                </div>
+                <span className="rounded-full border border-yellow-300/15 bg-yellow-300/[0.06] px-2 py-1 text-[9px] font-medium uppercase tracking-[0.15em] text-yellow-300">
+                  {item.tag}
+                </span>
+              </div>
+
+              <div className="mb-3 flex items-center gap-1 text-yellow-300">
+                {Array.from({ length: item.rating }).map((_, i) => (
+                  <span key={`star-${i}`} className="text-xs">★</span>
+                ))}
+              </div>
+
+              <p className="text-sm leading-relaxed text-white/78">
+                {item.text}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* 
+          =========================================
+          النسخة الفخمة والمتحركة للكمبيوتر
+          =========================================
+        */}
+        <div className="relative mx-auto hidden min-h-[340px] max-w-[1680px] items-center justify-center overflow-hidden py-6 md:flex">
           <div className="relative h-[300px] w-full">
             {visibleCards.map((item) => {
               const isCenter = item.offset === 0;
@@ -178,7 +222,7 @@ export default function Testimonials(): React.JSX.Element {
 
               return (
                 <motion.div
-                  key={`${item.id}-${activeIndex}-${item.offset}`}
+                  key={`desktop-${item.id}-${activeIndex}-${item.offset}`}
                   initial={false}
                   animate={{
                     x: xMap[item.offset],
@@ -213,9 +257,7 @@ export default function Testimonials(): React.JSX.Element {
 
                   <div className="mb-4 flex items-center gap-1 text-yellow-300">
                     {Array.from({ length: item.rating }).map((_, i) => (
-                      <span key={i} className="text-sm">
-                        ★
-                      </span>
+                      <span key={i} className="text-sm">★</span>
                     ))}
                   </div>
 
@@ -228,10 +270,11 @@ export default function Testimonials(): React.JSX.Element {
           </div>
         </div>
 
-        <div className="mt-8 flex justify-center gap-2">
+        {/* نقاط التحكم (تظهر في الكمبيوتر فقط) */}
+        <div className="mt-8 hidden justify-center gap-2 md:flex">
           {testimonials.map((_, index) => (
             <button
-              key={index}
+              key={`dot-${index}`}
               type="button"
               onClick={() => setActiveIndex(index)}
               className={`h-2.5 rounded-full transition-all duration-300 ${

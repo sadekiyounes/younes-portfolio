@@ -356,25 +356,66 @@ export default function Projects(): React.JSX.Element {
             </div>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${selectedFilter}-${showAll}`}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-            >
-              {visibleProjects.map((project, index) => {
-                const isEven = index % 2 === 1;
+          <div>
+            {visibleProjects.map((project, index) => {
+              const isEven = index % 2 === 1;
 
-                return (
+              return (
+                <div key={project.id}>
+                  
+                  {/* 
+                    ====================================================
+                    النسخة الخاصة بالهاتف (خفيفة جداً بدون أنيميشن + الصورة في الأعلى)
+                    ====================================================
+                  */}
+                  <div className="md:hidden mb-10 overflow-hidden rounded-[24px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))] shadow-lg">
+                    <button
+                      type="button"
+                      onClick={() => openProject(project)}
+                      className="relative block w-full aspect-[4/3] bg-[#080808]"
+                    >
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        sizes="100vw"
+                        className="object-cover transition-transform duration-500 hover:scale-[1.02]"
+                      />
+                      <div className="absolute inset-0 bg-yellow-300/[0.02]" />
+                    </button>
+
+                    <div className="p-5 sm:p-6">
+                      <p className="mb-2 text-[11px] font-bold tracking-[0.18em] text-yellow-300 uppercase">
+                        Featured Project
+                      </p>
+                      <h3 className="mb-3 text-2xl font-bold leading-tight text-white">
+                        {project.title}
+                      </h3>
+                      <p className="mb-6 text-sm leading-relaxed text-white/70">
+                        {project.description}
+                      </p>
+                      
+                      <button
+                        type="button"
+                        onClick={() => openProject(project)}
+                        className="w-full rounded-full border border-yellow-300/20 bg-yellow-300/[0.06] py-3 text-sm font-semibold text-yellow-300 transition-colors active:bg-yellow-300/[0.15]"
+                      >
+                        View Case Study
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 
+                    ====================================================
+                    النسخة الفخمة للكمبيوتر (بالضبط كما كانت مع الأنيميشن)
+                    ====================================================
+                  */}
                   <motion.div
-                    key={project.id}
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className="mb-14 last:mb-0 md:mb-20"
+                    className="hidden md:block mb-20"
                   >
                     <div
                       className={`relative grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12 ${
@@ -416,6 +457,7 @@ export default function Projects(): React.JSX.Element {
                           isEven ? "lg:col-start-1 lg:row-start-1" : ""
                         }`}
                       >
+                        {/* الطفو اللانهائي يعمل في الحاسوب فقط */}
                         <motion.button
                           type="button"
                           onClick={() => openProject(project)}
@@ -445,13 +487,13 @@ export default function Projects(): React.JSX.Element {
                       </div>
                     </div>
                   </motion.div>
-                );
-              })}
-            </motion.div>
-          </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
 
           {filteredProjects.length > INITIAL_VISIBLE && (
-            <div className="mt-10 flex justify-center">
+            <div className="mt-6 md:mt-10 flex justify-center">
               <button
                 type="button"
                 onClick={() => setShowAll((prev) => !prev)}
@@ -471,21 +513,22 @@ export default function Projects(): React.JSX.Element {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeProject}
-            className="fixed inset-0 z-[999] overflow-y-auto bg-black/80 backdrop-blur-md"
+            /* تقليل الـ blur في الهاتف لتسريع الأداء */
+            className="fixed inset-0 z-[999] overflow-y-auto bg-[#050505]/95 backdrop-blur-sm md:bg-black/80 md:backdrop-blur-md"
           >
-            <div className="flex min-h-screen items-start justify-center px-3 py-20 sm:px-4 sm:py-24 lg:items-center lg:px-6 lg:py-8">
+            <div className="flex min-h-screen items-start justify-center px-3 py-16 sm:px-4 sm:py-24 lg:items-center lg:px-6 lg:py-8">
               <motion.div
                 initial={{ opacity: 0, y: 24, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 18, scale: 0.985 }}
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-[1120px] rounded-[24px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,214,10,0.04))] p-3 shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:rounded-[28px] sm:p-4 md:p-5 lg:p-5"
+                className="relative w-full max-w-[1120px] rounded-[24px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,214,10,0.04))] p-3 shadow-[0_30px_100px_rgba(0,0,0,0.55)] md:backdrop-blur-2xl sm:rounded-[28px] sm:p-4 md:p-5 lg:p-5"
               >
                 <button
                   type="button"
                   onClick={closeProject}
-                  className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/30 text-xl text-white transition hover:bg-white/10 sm:right-4 sm:top-4"
+                  className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/50 text-xl text-white transition hover:bg-white/10 sm:right-4 sm:top-4"
                   aria-label="Close project"
                 >
                   ×
@@ -494,25 +537,41 @@ export default function Projects(): React.JSX.Element {
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.48fr)_340px] lg:items-stretch lg:gap-5 xl:grid-cols-[minmax(0,1.5fr)_360px]">
                   <div className="min-w-0 lg:h-full">
                     <div className="flex h-full flex-col gap-3">
-                      <div className="relative min-h-[320px] flex-1 overflow-hidden rounded-2xl border border-yellow-300/10 bg-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:min-h-[380px] lg:min-h-[470px]">
-                        <AnimatePresence mode="wait">
-                          <motion.div
-                            key={activeImage}
-                            initial={{ opacity: 0.35, scale: 1.015 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0.2, scale: 0.99 }}
-                            transition={{ duration: 0.4, ease: "easeInOut" }}
-                            className="absolute inset-0"
-                          >
-                            <Image
-                              src={activeImage}
-                              alt={selectedProject.title}
-                              fill
-                              sizes="(max-width: 1024px) 100vw, 58vw"
-                              className="object-contain p-2 md:p-3"
-                            />
-                          </motion.div>
-                        </AnimatePresence>
+                      <div className="relative min-h-[260px] flex-1 overflow-hidden rounded-2xl border border-yellow-300/10 bg-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:min-h-[380px] lg:min-h-[470px]">
+                        
+                        {/* عرض الصور في الهاتف (سريع وثابت وبدون ضغط) */}
+                        <div className="md:hidden absolute inset-0">
+                          <Image
+                            src={activeImage}
+                            alt={selectedProject.title}
+                            fill
+                            sizes="100vw"
+                            className="object-contain p-2"
+                          />
+                        </div>
+
+                        {/* عرض الصور في الكمبيوتر (مع تأثير انتقال ناعم) */}
+                        <div className="hidden md:block absolute inset-0">
+                          <AnimatePresence mode="wait">
+                            <motion.div
+                              key={activeImage}
+                              initial={{ opacity: 0.35, scale: 1.015 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={{ opacity: 0.2, scale: 0.99 }}
+                              transition={{ duration: 0.4, ease: "easeInOut" }}
+                              className="absolute inset-0"
+                            >
+                              <Image
+                                src={activeImage}
+                                alt={selectedProject.title}
+                                fill
+                                sizes="58vw"
+                                className="object-contain p-3"
+                              />
+                            </motion.div>
+                          </AnimatePresence>
+                        </div>
+
                       </div>
 
                       <div className="relative overflow-hidden rounded-xl border border-white/8 bg-white/[0.02] px-3 py-3">

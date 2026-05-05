@@ -72,6 +72,12 @@ function useRoleTypewriter(words: readonly string[]) {
   return displayedRole;
 }
 
+// 💡 تم عزل الآلة الكاتبة هنا لكي لا تسبب أي ثقل أو تقطيع في الهاتف
+function AnimatedRole() {
+  const currentRole = useRoleTypewriter(roles);
+  return <>{currentRole}</>;
+}
+
 function useCountUp(end: number, start: boolean, duration = 1450) {
   const [count, setCount] = useState(0);
   const startedRef = useRef(false);
@@ -131,15 +137,17 @@ function StatItem({
 export default function Banner({
   startStats = false,
 }: BannerProps): React.JSX.Element {
-  const currentRole = useRoleTypewriter(roles);
+  // تم إزالة useRoleTypewriter من هنا لتخفيف الضغط على المعالج
 
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center overflow-visible px-6 pb-14 pt-40 md:pb-16 md:pt-44"
+      className="relative flex min-h-[100svh] items-center overflow-visible px-6 pb-14 pt-32 md:pb-16 md:pt-44"
     >
       <div className="mx-auto flex w-full max-w-[1120px] flex-col items-center">
         <div className="grid w-full items-center gap-6 lg:grid-cols-[385px_minmax(0,1fr)] lg:gap-8">
+          
+          {/* قسم الصورة */}
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -149,10 +157,23 @@ export default function Banner({
             <div className="absolute left-[12%] top-[15%] h-48 w-48 rounded-full bg-yellow-400/[0.025] blur-[110px]" />
             <div className="absolute h-[250px] w-[250px] rounded-full bg-[radial-gradient(circle,rgba(98,64,255,0.38),rgba(98,64,255,0.16),transparent_72%)] blur-[18px] md:h-[285px] md:w-[285px]" />
 
+            {/* 💡 النسخة الثابتة للهاتف (بدون حركة الصعود والنزول) */}
+            <div className="relative z-10 md:hidden">
+              <Image
+                src="/my-photo.png"
+                alt="Younes Sadeki"
+                width={320}
+                height={320}
+                priority
+                className="h-auto w-[220px] drop-shadow-[0_18px_50px_rgba(0,0,0,0.48)] sm:w-[238px]"
+              />
+            </div>
+
+            {/* 💡 النسخة المتحركة للكمبيوتر (مخفية في الهاتف وتبقى تعمل في الحاسوب فقط) */}
             <motion.div
               animate={{ y: [0, -6, 0, 6, 0] }}
               transition={{ duration: 8, ease: "easeInOut", repeat: Infinity }}
-              className="relative z-10"
+              className="relative z-10 hidden md:block"
             >
               <Image
                 src="/my-photo.png"
@@ -160,7 +181,7 @@ export default function Banner({
                 width={320}
                 height={320}
                 priority
-                className="h-auto w-[220px] drop-shadow-[0_18px_50px_rgba(0,0,0,0.48)] sm:w-[238px] md:w-[258px] lg:w-[278px]"
+                className="h-auto md:w-[258px] lg:w-[278px] drop-shadow-[0_18px_50px_rgba(0,0,0,0.48)]"
               />
             </motion.div>
           </motion.div>
@@ -210,7 +231,8 @@ export default function Banner({
                   I&apos;m a{" "}
                 </span>
                 <span className="inline-flex min-h-[1.15em] min-w-[220px] items-center text-white sm:min-w-[290px] lg:min-w-[330px]">
-                  {currentRole}
+                  {/* 💡 استدعاء المكون الجديد هنا بدون الضغط على الصفحة */}
+                  <AnimatedRole />
                   <span className="ml-1 inline-block h-[0.95em] w-[4px] rounded-full bg-yellow-400" />
                 </span>
               </h2>
@@ -228,9 +250,10 @@ export default function Banner({
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-14 w-full max-w-[980px] rounded-full border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.03))] px-8 py-4 shadow-[0_14px_36px_rgba(0,0,0,0.26)] backdrop-blur-md md:px-10 md:py-[18px]"
+          /* 💡 تم تعديل الحواف لتصبح مستطيلة أنيقة (rounded-[32px]) في الهاتف، ودائرية (rounded-full) في الكمبيوتر */
+          className="mt-12 w-full max-w-[980px] rounded-[32px] md:rounded-full border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.03))] px-8 py-6 md:py-[18px] shadow-[0_14px_36px_rgba(0,0,0,0.26)] backdrop-blur-md"
         >
-          <div className="grid grid-cols-2 gap-y-5 md:grid-cols-4 md:gap-y-0">
+          <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4 md:gap-y-0">
             {stats.map((stat) => (
               <StatItem
                 key={stat.label}

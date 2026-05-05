@@ -58,16 +58,16 @@ function SkillBadge({
   const shellSize =
     size === "lg"
       ? "h-[66px] w-[66px] md:h-[82px] md:w-[82px]"
-      : "h-[50px] w-[50px] md:h-[60px] md:w-[60px]";
+      : "h-[50px] w-[50px]";
 
   const innerSize =
     size === "lg"
       ? "h-[46px] w-[46px] md:h-[56px] md:w-[56px]"
-      : "h-[36px] w-[36px] md:h-[44px] md:w-[44px]";
+      : "h-[36px] w-[36px]";
 
   const imageSize = size === "lg" ? 38 : 26;
   const iconSvgSize =
-    size === "lg" ? "h-8 w-8 md:h-10 md:w-10" : "h-6 w-6 md:h-8 md:w-8";
+    size === "lg" ? "h-8 w-8 md:h-10 md:w-10" : "h-6 w-6";
 
   const shellClass = `
     relative flex items-center justify-center rounded-full
@@ -238,6 +238,7 @@ function SkillBadge({
   );
 }
 
+// أجزاء الأنيميشن الفخمة للحاسوب (لم يتم تغييرها)[cite: 1]
 function OrbitIcon({
   item,
   radius,
@@ -290,7 +291,6 @@ function OrbitIcon({
   );
 }
 
-{/* تم تعديل هذا القسم ليظهر فقط في الكمبيوتر ويختفي من الهاتف */}
 function RingOrbit({
   items,
   radiusDesktop,
@@ -306,7 +306,7 @@ function RingOrbit({
 }) {
   return (
     <motion.div
-      className="absolute inset-0 hidden md:block"
+      className="absolute inset-0 hidden md:block" // تعمل فقط في الشاشات المتوسطة والكبيرة
       animate={{ rotate: reverse ? -360 : 360 }}
       transition={{
         duration,
@@ -333,9 +333,10 @@ export default function Experience() {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden bg-[#040404] px-4 py-20 text-white sm:px-6 md:px-10 lg:px-16"
+      className="relative overflow-hidden bg-[#040404] px-4 py-16 text-white sm:px-6 md:px-10 lg:px-16"
     >
-      <div className="absolute inset-0">
+      {/* خلفية الإضاءات (مخفية في الهاتف لتقليل الضغط) */}
+      <div className="absolute inset-0 hidden md:block">
         <div className="absolute left-1/2 top-[18%] h-56 w-56 -translate-x-1/2 rounded-full bg-yellow-300/10 blur-[120px]" />
         <div className="absolute left-[18%] top-[58%] h-44 w-44 rounded-full bg-yellow-400/5 blur-[120px]" />
         <div className="absolute right-[12%] top-[38%] h-48 w-48 rounded-full bg-yellow-500/5 blur-[130px]" />
@@ -343,59 +344,77 @@ export default function Experience() {
       </div>
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left"
-          >
+        <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4">
+          
+          {/* نصوص القسم (شغالة للجميع) */}
+          <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
             <div className="mb-5 inline-flex items-center rounded-full border border-yellow-300/15 bg-yellow-300/6 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.28em] text-yellow-300/85">
               Skills & Tools
             </div>
 
             <h2 className="text-4xl font-semibold leading-[0.95] tracking-tight sm:text-5xl md:text-6xl">
               Dual orbit system.
-              <br />
+              <br className="hidden md:block" />
               Balanced motion.
-              <br />
+              <br className="hidden md:block" />
               Fixed icons.
             </h2>
 
-            <p className="mt-6 max-w-lg text-sm leading-7 text-white/58 sm:text-base">
+            <p className="mt-5 max-w-lg text-sm leading-7 text-white/58 sm:text-base md:mt-6">
               A focused visual system for the tools I actually use in design,
               development, automation, and digital campaigns.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs text-white/70">
-                Design
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs text-white/70">
-                Frontend
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs text-white/70">
-                Automation
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs text-white/70">
-                Ads
-              </span>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start md:gap-3 md:mt-8">
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] md:px-4 md:py-2 md:text-xs text-white/70">Design</span>
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] md:px-4 md:py-2 md:text-xs text-white/70">Frontend</span>
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] md:px-4 md:py-2 md:text-xs text-white/70">Automation</span>
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] md:px-4 md:py-2 md:text-xs text-white/70">Ads</span>
             </div>
-          </motion.div>
+          </div>
 
-          {/* تم تعديل هذا القسم ليصبح عمودي في الهاتف لترتيب العناصر بدون تداخل */}
-          <div className="relative mx-auto flex min-h-[420px] w-full max-w-[620px] flex-col items-center justify-center sm:min-h-[500px] lg:min-h-[620px]">
-            
-            {/* دوائر الخلفية (شغالة في الكمبيوتر فقط) */}
-            <div className="pointer-events-none absolute inset-0 hidden md:block">
-              <div className="absolute left-1/2 top-1/2 h-[290px] w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-yellow-300/7 sm:h-[350px] sm:w-[350px] lg:h-[470px] lg:w-[470px]" />
-              <div className="absolute left-1/2 top-1/2 h-[190px] w-[190px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-yellow-300/8 sm:h-[230px] sm:w-[230px] lg:h-[300px] lg:w-[300px]" />
-              <div className="absolute left-1/2 top-1/2 h-[110px] w-[110px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-300/10 blur-[65px] sm:h-[130px] sm:w-[130px] lg:h-[170px] lg:w-[170px]" />
-              <div className="absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-400/[0.03] blur-[120px] sm:h-[420px] sm:w-[420px] lg:h-[520px] lg:w-[520px]" />
+          {/* 
+            =========================================
+            النسخة الخفيفة جداً والثابتة (للهواتف فقط)
+            بدون أي استخدام لـ Framer Motion (صفر أنيميشن)
+            =========================================
+          */}
+          <div className="relative flex w-full flex-col items-center gap-8 md:hidden mt-4">
+            {/* الشعار الثابت في المنتصف */}
+            <div className="relative flex h-[100px] w-[100px] items-center justify-center rounded-full border border-yellow-300/20 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))] shadow-lg">
+              <div className="text-center">
+                <div className="text-[1.8rem] font-black tracking-tight text-white">YS</div>
+                <div className="mt-0.5 text-[9px] uppercase tracking-[0.25em] text-yellow-300/90">Core</div>
+              </div>
             </div>
 
-            {/* المدارات للكمبيوتر فقط */}
+            {/* شبكة الأيقونات الثابتة تماماً بأسلوب فخم وأسماء تحت كل أداة */}
+            <div className="grid w-full max-w-[340px] grid-cols-4 gap-y-6 gap-x-2 px-2">
+              {[...innerRing, ...outerRing].map((item) => (
+                <div key={`static-mobile-${item.name}`} className="flex flex-col items-center gap-2">
+                  <SkillBadge type={item.type} size="sm" />
+                  <span className="text-[10px] font-medium text-white/50 text-center leading-tight">
+                    {item.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 
+            =========================================
+            النسخة الفخمة والمتحركة (للحواسيب فقط)
+            تم الحفاظ عليها 100% كما أحببتها[cite: 1]
+            =========================================
+          */}
+          <div className="relative hidden min-h-[500px] w-full max-w-[620px] items-center justify-center md:flex lg:min-h-[620px] mx-auto">
+            <div className="pointer-events-none absolute inset-0">
+              <div className="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-yellow-300/7 lg:h-[470px] lg:w-[470px]" />
+              <div className="absolute left-1/2 top-1/2 h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-yellow-300/8 lg:h-[300px] lg:w-[300px]" />
+              <div className="absolute left-1/2 top-1/2 h-[130px] w-[130px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-300/10 blur-[65px] lg:h-[170px] lg:w-[170px]" />
+              <div className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-400/[0.03] blur-[120px] lg:h-[520px] lg:w-[520px]" />
+            </div>
+
             <RingOrbit
               items={outerRing}
               radiusDesktop={235}
@@ -403,6 +422,7 @@ export default function Experience() {
               reverse={false}
               size="lg"
             />
+
             <RingOrbit
               items={innerRing}
               radiusDesktop={150}
@@ -411,21 +431,20 @@ export default function Experience() {
               size="sm"
             />
 
-            {/* الدائرة الرئيسية YS Core */}
             <motion.div
               initial={{ opacity: 0, scale: 0.75, y: 10 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-20 mb-10 md:mb-0"
+              className="relative z-20"
             >
-              <div className="relative flex h-[102px] w-[102px] items-center justify-center rounded-full border border-yellow-300/22 bg-white/[0.07] backdrop-blur-2xl shadow-[0_24px_80px_rgba(255,204,0,0.14),0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.12)] sm:h-[118px] sm:w-[118px] lg:h-[150px] lg:w-[150px]">
+              <div className="relative flex h-[118px] w-[118px] items-center justify-center rounded-full border border-yellow-300/22 bg-white/[0.07] backdrop-blur-2xl shadow-[0_24px_80px_rgba(255,204,0,0.14),0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.12)] lg:h-[150px] lg:w-[150px]">
                 <div className="absolute inset-[1px] rounded-full bg-[linear-gradient(180deg,rgba(255,217,79,0.18),rgba(255,255,255,0.03))]" />
                 <div className="absolute -inset-6 rounded-full bg-yellow-300/12 blur-3xl" />
                 <div className="absolute inset-0 rounded-full ring-1 ring-yellow-300/10" />
 
                 <div className="relative text-center">
-                  <div className="text-[1.9rem] font-black tracking-[-0.06em] text-white sm:text-[2.1rem] lg:text-[2.7rem]">
+                  <div className="text-[2.1rem] font-black tracking-[-0.06em] text-white lg:text-[2.7rem]">
                     YS
                   </div>
                   <div className="mt-1 text-[9px] uppercase tracking-[0.34em] text-yellow-300/85 lg:text-[10px]">
@@ -434,28 +453,8 @@ export default function Experience() {
                 </div>
               </div>
             </motion.div>
-
-            {/* شبكة الأيقونات للهاتف فقط (خفيفة جداً ومنظمة وبدون تداخل) */}
-            <div className="relative z-20 flex w-full max-w-[320px] flex-wrap justify-center gap-3 md:hidden">
-              {[...innerRing, ...outerRing].map((item, index) => (
-                <motion.div
-                  key={`mobile-grid-${item.name}`}
-                  initial={{ opacity: 0, scale: 0.6, y: 15 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: index * 0.04 + 0.1,
-                    type: "spring",
-                    stiffness: 110,
-                  }}
-                >
-                  <SkillBadge type={item.type} size="sm" />
-                </motion.div>
-              ))}
-            </div>
-
           </div>
+
         </div>
       </div>
     </section>
